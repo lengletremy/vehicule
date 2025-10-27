@@ -1,0 +1,516 @@
+/* Style pour la page de confirmation de réservation */
+.rental-booking-container {
+    max-width: 900px;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+/* En-tête */
+.rental-booking-header {
+    background: linear-gradient(135deg, #0E3070 0%, #0a1f4d 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin: -30px -30px 30px -30px;
+    border-radius: 10px 10px 0 0;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Information de base */
+.rental-basic-info {
+    background-color: #f8f9fa;
+    border-left: 4px solid #13B40C;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 5px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.info-item strong {
+    color: #0E3070;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* Titres des sections */
+.rental-section-title {
+    color: #0E3070;
+    font-size: 22px;
+    margin: 30px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+    position: relative;
+}
+
+.rental-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background-color: #13B40C;
+}
+
+.rental-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* Section localisation */
+.rental-location-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.location-info {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #0E3070;
+}
+
+.location-info h4 {
+    color: #0E3070;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.date-time {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.place {
+    color: #666;
+}
+
+.location-arrow {
+    font-size: 30px;
+    color: #13B40C;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Section véhicule */
+.vehicle-card {
+    display: flex;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    gap: 20px;
+    align-items: center;
+}
+
+.vehicle-image {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.vehicle-info-content {
+    flex: 1;
+}
+
+.vehicle-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0E3070;
+    margin-bottom: 15px;
+}
+
+.vehicle-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.vehicle-detail-item {
+    font-size: 14px;
+}
+
+.vehicle-detail-item strong {
+    display: block;
+    color: #13B40C;
+    margin-bottom: 5px;
+}
+
+.no-data-message {
+    padding: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    border-radius: 5px;
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.data-placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Section assurance */
+.insurance-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.insurance-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.insurance-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0E3070;
+}
+
+/* Section options */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.option-name {
+    font-weight: 500;
+}
+
+.option-price {
+    font-weight: bold;
+    color: #0E3070;
+}
+
+/* Section prix */
+.pricing-breakdown {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.price-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.price-item {
+    font-size: 15px;
+}
+
+.price-amount {
+    font-weight: bold;
+}
+
+.price-total-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0 5px;
+    margin-top: 10px;
+    border-top: 2px solid #0E3070;
+}
+
+.price-total-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0E3070;
+}
+
+.price-total-amount {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0E3070;
+}
+
+/* Section client */
+.customer-info-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.customer-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.customer-detail {
+    margin-bottom: 10px;
+}
+
+.customer-detail strong {
+    display: block;
+    color: #0E3070;
+    margin-bottom: 5px;
+}
+
+.customer-detail.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Bouton accueil */
+.home-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #0E3070 0%, #0a1f4d 100%);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border-bottom: 4px solid #13B40C;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.home-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    color: white;
+}
+
+.home-button:active {
+    transform: translateY(1px);
+    color: white;
+}
+
+.empty-data {
+    color: #999;
+    font-style: italic;
+    display: inline-block;
+    padding: 3px 8px;
+    background-color: #f5f5f5;
+    border-radius: 3px;
+}
+
+.data-highlight {
+    font-weight: bold;
+    color: #0E3070;
+}
+
+/* Amélioration des messages d'erreur */
+.no-data-message {
+    padding: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    border-radius: 5px;
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+/* Pour les informations importantes */
+.important-info {
+    background-color: #e8f4f8;
+    border-left: 4px solid #0E3070;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 5px 5px 0;
+}
+
+/* Amélioration de l'affichage du véhicule */
+.vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.vehicle-image {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.vehicle-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0E3070;
+    margin-bottom: 10px;
+}
+
+.vehicle-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.vehicle-detail-item {
+    background-color: #f5f8ff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.vehicle-detail-item strong {
+    display: block;
+    color: #0E3070;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+/* Message spécifique quand pas de véhicule */
+.no-vehicle-message {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    padding: 15px;
+    color: #856404;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Options */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border-left: 3px solid #0E3070;
+}
+
+.option-name {
+    font-weight: bold;
+}
+
+.option-price {
+    color: #0E3070;
+    font-weight: bold;
+}
+
+/* Style pour la notification d'email */
+.email-notification {
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 12px 15px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    border-radius: 0 5px 5px 0;
+}
+
+.email-notification svg {
+    color: #2196f3;
+    margin-right: 10px;
+}
+
+.email-notification span {
+    color: #0c5460;
+}
+
+/* Amélioration du style des options */
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    background-color: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border-left: 3px solid #0E3070;
+    margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rental-booking-container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    .rental-booking-header {
+        margin: -20px -20px 20px -20px;
+        font-size: 24px;
+    }
+
+    .rental-location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-arrow {
+        transform: rotate(90deg);
+    }
+
+    .vehicle-card {
+        flex-direction: column;
+    }
+
+    .vehicle-image {
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+    }
+
+    .customer-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
