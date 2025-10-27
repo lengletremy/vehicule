@@ -223,6 +223,20 @@ class VB_WooCommerce_Integration
         $existing_product = $existing_product_id ? wc_get_product($existing_product_id) : null;
 
         if ($existing_product && $existing_product->exists()) {
+            $needs_save = false;
+
+            if ('publish' !== $existing_product->get_status()) {
+                $existing_product->set_status('publish');
+                $needs_save = true;
+            }
+            if ('hidden' !== $existing_product->get_catalog_visibility()) {
+                $existing_product->set_catalog_visibility('hidden');
+                $needs_save = true;
+            }
+
+            if ($needs_save) {
+                $existing_product->save();
+            }
             error_log('Produit acompte existant utilisé: ID ' . $existing_product_id);
             return $existing_product_id;
         }
@@ -230,7 +244,7 @@ class VB_WooCommerce_Integration
         // Créer un nouveau produit pour l'acompte
         $product = new WC_Product();
         $product->set_name('Acompte pour réservation de véhicule');
-        $product->set_status('private');
+        $product->set_status('publish');
         $product->set_catalog_visibility('hidden');
         $product->set_price(25);
         $product->set_regular_price(25);
@@ -381,9 +395,15 @@ class VB_WooCommerce_Integration
         $existing_product = $existing_product_id ? wc_get_product($existing_product_id) : null;
 
         if ($existing_product && $existing_product->exists()) {
-            // Mettre à jour le prix du produit existant pour cette réservation
+            // Mettre à jour le prix et s'assurer que le produit est publiquement accessible pour le panier
             $existing_product->set_price($vehicle_data['total_price']);
             $existing_product->set_regular_price($vehicle_data['total_price']);
+            if ('publish' !== $existing_product->get_status()) {
+                $existing_product->set_status('publish');
+            }
+            if ('hidden' !== $existing_product->get_catalog_visibility()) {
+                $existing_product->set_catalog_visibility('hidden');
+            }
             $existing_product->save();
             return $existing_product_id;
         }
@@ -392,7 +412,7 @@ class VB_WooCommerce_Integration
         $product_name = "{$vehicle->type} - {$vehicle->name}";
         $product = new WC_Product();
         $product->set_name($product_name);
-        $product->set_status('private');
+        $product->set_status('publish');
         $product->set_catalog_visibility('hidden');
         $product->set_price($vehicle_data['total_price']);
         $product->set_regular_price($vehicle_data['total_price']);
